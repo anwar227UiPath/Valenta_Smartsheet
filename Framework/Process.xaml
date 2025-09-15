@@ -1,0 +1,225 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:isactr="http://schemas.uipath.com/workflow/integration-service-activities/isactr" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uiascb="clr-namespace:UiPath.IntegrationService.Activities.SWEntities.C91FCB2763E_sheets_rows_Create_NNRGJSBSEPY3EWP1KTXLR90Z0SPZP3.Bundle;assembly=C91FCB2763E_sheets_r.xs5MBYw7iI1oro9L2WwiZ84" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_PR_DT" Type="InArgument(sd:DataTable)" />
+    <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(ui:QueueItem)" />
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>818.4,454.4</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ProcessTransaction_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="50">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Windows.Forms</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Models.FilterBuilder</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Models</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Helpers.TypeDetailsCustomization</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Activities</x:String>
+      <x:String>UiPath.Platform.Activities</x:String>
+      <x:String>UiPath.IntegrationService.Activities.SWEntities.C91FCB2763E_sheets_rows_Create.Bundle</x:String>
+      <x:String>UiPath.IntegrationService.Activities.SWEntities.C91FCB2763E_sheets_rows_Create_NNRGJSBSEPY3EWP1KTXLR90Z0SPZP3.Bundle</x:String>
+      <x:String>UiPath.IntegrationService.Activities.SWEntities.C91FCB2763E_sheets.Bundle</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Reflection</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="80">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.IntegrationService.Activities.Runtime</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>C91FCB2763E_sheets_r.pEB513qu6BS1ThCz74QbKMC4</AssemblyReference>
+      <AssemblyReference>C91FCB2763E_sheets_r.xs5MBYw7iI1oro9L2WwiZ84</AssemblyReference>
+      <AssemblyReference>C91FCB2763E_sheets.W7qPM3s3NeL1dhKiI1APlN62</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="980.4000000000001,1414.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="483.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Started Process&quot;]" />
+    <isactr:ConnectorActivity Configuration="H4sIAAAAAAAACrVYe2/iOBD/Kih/njjIm6RStSr0cezRwgLd3u5pFbmJKd6GOBc7fRziu9/YeRA2gd7SO3WlDfZ45jdPz3itXBIcBmxAI45IhBPlZK3MMEr8JboPcbapnPz5ra0Mozjl5cJauUErrJwobIkxHwZKWzknLA7Ra74+E+ut4bnYwMxPSMwJjWBjvsSw3KKLFocvebzFaet5SfylXEroMyzTNAxa97iFggAL7vPXWIrjCYke4PeMJnycBAKx1lYuabJCHPZJxG0TtkeUPqax0GZ8/x37PEe1pPBfsfsZhalYnOIFTnDkY4l2gvgSFrs7pOK4UFu5TMNQ8gKLDJYkDAryBQ0BjEc4XrEP2Y9hcLqu8N4oG2kL8gBmWBfmgvMcJ8Iw64L3RopFQf/1HC9QGoJePEkxQKOM5FacJGSFklegHNBVTCMcCe0vSYgnxH8Eq4As6awzX5zIfTjFf6UkAXvmDCXFiPqo4CqUAVeza8yXFHRLAA7Ay+g37dLrnM5pXPP5nIIn45rHh4sWy5wspZZOfsCcZf6Ve7AKpztbX99TGmIU7TrbrNqwYpAZ9mkUCJNs6nr1aSBMNY4GKHpCrEGdPuWcrpo0ui93jlSqZPCGWo2gKyBDCo6tJ9qoWK6x/+/thHwfMzbCTzis4TiTe60w3/wxX9/SbkDDdBXpntEzTEvrOY5lW7pjOzU5OWFjXdnuHSfe8BzdcDStZ2mGqhuGLCVN4o0D4o2jxZueq7k9GwA4lmkb6j7lzQPSzaOlW55lCp17PdNyNdtR9ylvHRBvHS3e9gytp1l2zzV03dAsy94j3j4g3j5GfMogP3EifnqmqluqpRqmaWqaqul1DDl1JH42Atkl+FdoDqScrA/DczCOqRq61TNs+LB7deNIQhI0YtruvRcOfcIJcMJwd5IgO1QDkpO0nnZodkA10LTgn4/DkDWVsh9hfkqxvPzevqnyizKPD89yHRvizHZdQyR63YwFvS/pG61ZI/nZiJskNEh97jm25aqq7hiG5pqOU8+3nHAPimLvvT79lKKIE/7q6Y4JeEyoPa5quKZaw1NQNgKqbL4X0YwjnjLPVh1XtW1d1Vwbgr9un4yuEU259V4sc8pReLaiacQ9U1TFnuWYOqDSG5JQEiNJ3Ihqd/+90G4jwiEYfexBRDs9W9cs3YW7s+44QRkLykZU1d3jMEFvOU5544CQlaQdNFPok96cDKCZ2sKBth4/QHbv9Ex6Q9+f5+bv+LXocfdMAnLwYF4mZXcekIiLvn5L9yEfdU7X+cemPh4A2U26updIgc23ehe+VrLvXLEBFDhBPE1DyWEtphF5pDZfDZkkFt37AoUMVBuyO5o8LkL6fPESJ9B9STvmm+Oo4HQbQ4XFhT2KVamtBP0L4IS/bDzAjJcsppjBaMEqR7PfgzQBhnuniCwSqgXvI+He1pCseVhkwuX1ZN4GwS0RTukMRSwAANie4eQJwrYjTPoEHS5mndndhahC4nPgapeDPqSpcVGV7g0SDPC9m5vp1cdZf3Yx+WJc3E203+d/jKau+lWdTb5OjE4/jYIQd+oH260mxp0XZl33vzz3yFCjCXVH+t0z+eqY7dZnnAjHnGodVfzBcRjp0gSfRjjlCQrbrUl6HxIfYnZOH3F0GsEcqLztjT1m/zE3RZiA/SV1ka0QlpDzC4IDYVqY/lcxcIGBvzwSMY5gai3vVWC2VnJNQJbURQ6fUQQ5RROZcEpKgM/yVwYpyKVhKp9AnbvptYj9PIza+zJTBMNvnMfZHS/uQwr2APBC65D8jYOCYzGDBEELikvJsZp2OckVhlcOEDvzl3iFclBlOp7FRCzFBBRbkAcBUCq8VkoMVxdzILlNQlEdcIhXMHqz7iHNu1SCYZVawrpgVQRpiboNZQU0HEezVA5UQnYObgqAxXQt/68BlO8zkgoSS5byPCC2S5vN/1Fo9hWUSoct2IknJvFK8YPFIaplbPwcriKw98LKCtoAgZeDSnUX5twU633hCGiuxZONsGAhCT7LZ568r4ZmSzgjuxLh6jpRTF01YEK1DVe1NPiA9evcpRWXLeBBRlwF7FK+CIknGoFOOnH76NTI7SgIt9MRbCwhZ9hJt4viuLMNw45PV3kIdk3oPJ8mHyf+ZLW6ep5exdfPA2tiXBvTgdWbxpcPS3/Z+x5rIhSHTDb7M4h16bi8iGyql610u7jwxMXpP6IHXK0VWm+3WBRVv1obys3qQbPjlrl86MY4UD/GsUj3jGFWv2tFZTwTGb174XfLbOzmjEYoekhBMaDBoum/Ri8T+DmDMgRPkKoKXBHrg4RHcNFgCdQi2vIcyYbCrDnK6/o5RAuBaadsTLK02FemykpcxvE2XuuRILwzxy+8Lx6N5OPf5h+1PXgP6xUAAA==" ConnectionId="d238aa42-26c1-43ca-ae57-0891fcb2763e" DisplayName="Add Row" sap:VirtualizedContainerService.HintSize="483.2,216" sap2010:WorkflowViewState.IdRef="ConnectorActivity_2" UiPathActivityTypeId="ddcc063c-b0d1-3acc-bf49-d586c8d26124">
+      <isactr:ConnectorActivity.FieldObjects>
+        <isactr:FieldObject Name="sheetId" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:String">4203652639051652</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="out_id" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <OutArgument x:TypeArguments="s:Nullable(x:Int64)" />
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="toTop" Type="FieldArgument" />
+        <isactr:FieldObject Name="locked" Type="FieldArgument" />
+        <isactr:FieldObject Name="Jit_sheets_rows" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <OutArgument x:TypeArguments="uiascb:sheets_rows_Create" />
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="UnitPrice_176876215291780" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("UnitPrice").ToString]</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="TotalAmount_4680475842662276" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("TotalAmount").ToString]</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="Status_6089066201960324" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:String">[in_Config("Message").ToString]</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="Quantity_2849004546903940" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Quantity").ToString]</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="Product_8659002833194884" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Product").ToString]</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="OrderID_3140325736140676" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("OrderID").ToString]</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="CustomerName_4025050344411012" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("CustomerName").ToString]</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+      </isactr:ConnectorActivity.FieldObjects>
+    </isactr:ConnectorActivity>
+    <ui:ExcelApplicationScope Password="{x:Null}" SensitivityLabel="{x:Null}" DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="483.2,312.8" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" SensitivityOperation="None" Visible="False" WorkbookPath="[in_Config(&quot;Input_File&quot;).ToString]">
+      <ui:ExcelApplicationScope.Body>
+        <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,171.2" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:ExcelWriteCell Cell="[in_TransactionItem.SpecificContent(&quot;Cell&quot;).ToString]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,111.2" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_1" SheetName="[in_Config(&quot;SheetName&quot;).ToString]" Text="[in_Config(&quot;Message&quot;).ToString]" />
+          </Sequence>
+        </ActivityAction>
+      </ui:ExcelApplicationScope.Body>
+    </ui:ExcelApplicationScope>
+    <ui:ExcelApplicationScope Password="{x:Null}" SensitivityLabel="{x:Null}" DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="483.2,532.8" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_2" InstanceCachePeriod="3000" SensitivityOperation="None" Visible="False" WorkbookPath="[in_Config(&quot;Pr_LogFile&quot;).ToString]">
+      <ui:ExcelApplicationScope.Body>
+        <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,391.2" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{in_TransactionItem.SpecificContent(&quot;CustomerName&quot;).ToString,in_Config(&quot;Message&quot;).ToString,Now.ToString(&quot;yyyyMMdd_HHmmss&quot;),&quot;NA&quot;}]" DataTable="[in_PR_DT]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="416,220" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+            <ui:ExcelAppendRange DataTable="[in_PR_DT]" DisplayName="Append Range" sap:VirtualizedContainerService.HintSize="416,111.2" sap2010:WorkflowViewState.IdRef="ExcelAppendRange_1" SheetName="[in_Config(&quot;SheetName&quot;).ToString]" />
+          </Sequence>
+        </ActivityAction>
+      </ui:ExcelApplicationScope.Body>
+    </ui:ExcelApplicationScope>
+    <ui:Comment DisplayName="Comment (placeholder)" sap:VirtualizedContainerService.HintSize="483.2,79.2" sap2010:WorkflowViewState.IdRef="Comment_1" Text="//  Invoke steps of the process" />
+  </Sequence>
+</Activity>
